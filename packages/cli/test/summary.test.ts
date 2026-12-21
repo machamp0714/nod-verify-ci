@@ -32,13 +32,14 @@ describe("nod summary", () => {
     expect(count("created").total).toBe(3);
     expect([count("started").llm, count("completed").llm, count("blocker").llm]).toEqual([1, 1, 1]);
     expect(count("completed").items[0]).toMatchObject({ issueId: a.id, actor: "claude-code", actorKind: "llm" });
+    expect(r.json.totals.issues).toBe(3);
   });
 
   test("文字の出力は種類ごとの件数と項目、他N件を出し、0件の種類は出さない", async () => {
     const { db, repo, a } = seed();
     const r = await runNod(["summary", "--limit", "1", "--all-workspaces"], { cwd: repo, db });
     expect(r.exitCode).toBe(0);
-    expect(r.stdout).toContain("合計 7（人 4 / LLM 3）");
+    expect(r.stdout).toContain("合計 7（人 4 / LLM 3）・Issue 4件");
     expect(r.stdout).toContain("新規起票 4（人 4 / LLM 0）");
     expect(r.stdout).toContain("  他3件");
     expect(r.stdout).toContain(`${a.id}  検索を速くする`);
