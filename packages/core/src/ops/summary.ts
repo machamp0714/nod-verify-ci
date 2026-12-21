@@ -248,7 +248,7 @@ export function recentSummary(db: Database, q: SummaryQuery = {}): Summary {
   for (const row of rows) {
     const found = classify(row);
     if (!found) continue;
-    issueIds.add(String(row.number));
+    issueIds.add(formatIssueId(row.ws_key, row.number));
     const section = sections.get(found.kind)!;
     const actor = row.actor;
     const kind = actorKind(actor);
