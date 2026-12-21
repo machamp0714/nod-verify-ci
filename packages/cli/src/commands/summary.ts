@@ -29,7 +29,7 @@ function formatItem(i: SummaryItem): string {
 export function formatSummary(s: Summary): string {
   const head = [
     `${localMinute(s.since)}〜${localMinute(s.until)} の動き`,
-    `合計 ${s.totals.total}（人 ${s.totals.human} / LLM ${s.totals.llm}）`,
+    `合計 ${s.totals.total}（人 ${s.totals.human} / LLM ${s.totals.llm}）・Issue ${s.totals.issues}件`,
   ];
   const sections = s.sections.filter((x) => x.total > 0);
   if (!sections.length) return [...head, "この期間の動きはありません"].join("\n");
