@@ -85,7 +85,7 @@ export interface Summary {
   until: string;
   limit: number;
   includeArchived: boolean;
-  totals: { total: number; human: number; llm: number };
+  totals: { total: number; human: number; llm: number; issues: number };
   sections: SummarySection[];
 }
 
@@ -244,9 +244,11 @@ export function recentSummary(db: Database, q: SummaryQuery = {}): Summary {
     kind,
     { kind, label: SUMMARY_KIND_LABEL[kind], total: 0, human: 0, llm: 0, more: 0, items: [] },
   ]));
+  const issueIds = new Set<string>();
   for (const row of rows) {
     const found = classify(row);
     if (!found) continue;
+    issueIds.add(formatIssueId(row.ws_key, row.number));
     const section = sections.get(found.kind)!;
     const actor = row.actor;
     const kind = actorKind(actor);
@@ -282,6 +284,7 @@ export function recentSummary(db: Database, q: SummaryQuery = {}): Summary {
       total: list.reduce((n, s) => n + s.total, 0),
       human: list.reduce((n, s) => n + s.human, 0),
       llm: list.reduce((n, s) => n + s.llm, 0),
+      issues: issueIds.size,
     },
     sections: list,
   };

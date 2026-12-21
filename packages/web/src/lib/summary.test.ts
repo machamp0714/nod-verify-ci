@@ -22,7 +22,7 @@ function item(kind: SummaryKind, at: string, extra: Partial<SummaryItem> = {}): 
 function summary(sections: Partial<Record<SummaryKind, SummaryItem[]>>, totals: Partial<Record<SummaryKind, number>> = {}): Summary {
   const kinds: SummaryKind[] = ["completed", "submitted", "rejected", "started", "blocker", "asked", "answered", "created", "canceled", "archived"];
   return {
-    since: "", until: "", limit: 10, includeArchived: false, totals: { total: 0, human: 0, llm: 0 },
+    since: "", until: "", limit: 10, includeArchived: false, totals: { total: 0, human: 0, llm: 0, issues: 0 },
     sections: kinds.map((kind) => {
       const items = sections[kind] ?? [];
       const total = totals[kind] ?? items.length;
