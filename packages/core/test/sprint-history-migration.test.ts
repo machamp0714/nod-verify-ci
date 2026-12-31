@@ -231,7 +231,7 @@ test('質問・通知・購読・Document・Project・配送・期限通知の�
   expect(listNotifications(db).map(n=>n.id)).toEqual([1]);
   expect(getDesktopNotificationDelivery(db,1)).toEqual({state:'sent',reason:null});
   expect(completionStats(db,{from:'2026-01-01',to:'2026-01-14',tz:'UTC',sprint:'1'}).totals.completed).toBe(1);
-  expect(recentSummary(db,{since:'2026-01-01T00:00:00.000Z',now:new Date('2026-01-15T00:00:00Z')}).totals).toEqual({total:1,human:1,llm:0});
+  expect(recentSummary(db,{since:'2026-01-01T00:00:00.000Z',now:new Date('2026-01-15T00:00:00Z')}).totals).toEqual({total:1,human:1,llm:0,issues:1});
   expect(answerQuestion({db,actor:'me'},'BBB-1','回答',{questionId:1}).answered[0]!.answer).toBe('回答');
   expect(markNotificationsRead({db,actor:'me'},{ids:[1]}).updated).toBe(1);
   expect(updateProject({db,actor:'me'},'1',{status:'started'}).status).toBe('started');
