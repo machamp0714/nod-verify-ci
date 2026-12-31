@@ -85,6 +85,7 @@ describe("recentSummary（期間の要約）", () => {
     });
     expect(section(s, "canceled").items[0]).toMatchObject({ actor: "me", actorKind: "human", recordedBy: "me" });
     expect(s.totals.total).toBe(s.sections.reduce((n, x) => n + x.total, 0));
+    expect(s.totals.issues).toBe(2);
   });
 
   test("ブロッカーの作業ログと LLM のエラー停止をブロッカーとして挙げる", () => {
