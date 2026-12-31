@@ -5,7 +5,7 @@
 [CIのワークフロー](../.github/workflows/ci.yml)は、すべてのPR（基点ブランチで絞りません）とmainへのpushで、`test`・`typecheck`・`lint`の3つのチェックを実行します。
 PRでは、PRのheadとその時点の基点を組み合わせた合成merge commitを検査します。
 ランナーは`macos-latest`で、Bunの版は`.bun-version`で固定しています。`bun.lock`が無いと失敗し、依存は`bun install --frozen-lockfile`で入れます。
-失敗したジョブを自動で再試行することはありません。
+失敗したジョブを自動で再試行することはありません（不安定なテストを隠さないため）。
 
 | チェック | 内容 |
 | --- | --- |
